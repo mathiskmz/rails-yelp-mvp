@@ -7,3 +7,21 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+
+require 'faker'
+CATEGORIES = [ "chinese", "italian", "japanese", "french", "belgian" ]
+
+puts 'Creating 10 fake restaurants...'
+Faker::Config.locale = 'fr'
+10.times do
+  restaurant = Restaurant.new(
+    address: Faker::Address.full_address,
+    category: CATEGORIES.sample,
+    name: Faker::Restaurant.name,
+    phone_number: Faker::PhoneNumber.cell_phone_with_country_code,
+  )
+  restaurant.save!
+  puts "#{restaurant} created"
+end
+puts 'Finished!'

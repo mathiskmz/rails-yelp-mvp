@@ -1,0 +1,13 @@
+<h1>Restaurants</h1>
+<button><%= link_to "Add a resto !", new_restaurant_path %></button>
+    <ul>
+        <% @restaurants.each do |resto| %>
+        <li>
+            <span>
+                <h4><%= resto.name.capitalize %></h4>
+                <%= resto.address.capitalize %> | 📞 | <%= resto.phone_number %> 
+                <button><%= link_to "More", restaurant_path(resto) %></button>
+            </span>
+        </li> 
+        <% end %>
+    </ul>
